@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitLife Training Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d2230;--panel:#122c3d;--line:#2c4a5e;--text:#f2f3f0;--dim:#a9bcc7;--gold:#f2b705;--teal:#5fd4c1;--r:4px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Work Sans',Arial,sans-serif;line-height:1.6}
+h1,h2,h3{font-family:'Oswald',Arial,sans-serif;text-transform:uppercase;margin:0 0 .4em}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)} h2{font-size:clamp(1.6rem,3vw,2.2rem)} h3{font-size:1.1rem;color:var(--gold)}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:16px}
+nav{position:sticky;top:0;background:rgba(23,22,20,.92);border-bottom:1px solid var(--line);z-index:50}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+.brand span{color:var(--gold)}
+.nav-links{list-style:none;display:flex;gap:24px;margin:0;padding:0}
+.nav-links a{color:var(--dim);text-decoration:none;font-size:.85rem;font-weight:600;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:64px 0;border-bottom:1px solid var(--line)}
+.hero p{color:var(--dim);max-width:44ch;margin-bottom:24px}
+.hero-figure img{width:100%;border-radius:var(--r);display:block;aspect-ratio:4/5;object-fit:cover}
+.btn{display:inline-block;background:var(--gold);color:#171310;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:var(--r);text-transform:uppercase;font-size:.85rem}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-left:10px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+.about-grid,.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-grid img{width:100%;border-radius:var(--r)}
+.about-grid p,.list-grid ul,.list-grid ol{color:var(--dim)}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;height:170px;object-fit:cover}
+.card-body{padding:18px 20px 24px}
+.card-body p{color:var(--dim);font-size:.95rem;margin:0}
+table{width:100%;border-collapse:collapse;margin-top:20px;background:var(--panel)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{text-transform:uppercase;font-size:.75rem;color:var(--teal)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:8px 30px 30px;margin-top:20px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:18px 22px 24px;margin:20px 0}
+legend{padding:0 8px;font-family:'Oswald',sans-serif;color:var(--gold)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.78rem;text-transform:uppercase;color:var(--dim)}
+input,select,textarea{background:#0a1a24;border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:var(--r);font-size:.95rem;width:100%}
+.radio-row,.checkbox-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:6px}
+.radio-row label,.checkbox-row label{display:flex;align-items:center;gap:6px;width:auto}
+.form-actions{margin-top:18px;display:flex;gap:12px}
+input[type=submit],input[type=reset]{width:auto;text-transform:uppercase;font-size:.85rem;font-weight:700;padding:14px 26px;cursor:pointer}
+input[type=submit]{background:var(--gold);border:none;color:#171310}
+input[type=reset]{background:transparent;border:1px solid var(--line);color:var(--text)}
+dt{color:var(--teal);font-weight:700;margin-top:12px}
+dd{color:var(--dim);margin-left:0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.gallery-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r)}
+.contact-row{display:flex;gap:36px;color:var(--dim)}
+footer{text-align:center;padding:24px 0;color:var(--dim);font-size:.85rem}
+@media (max-width:800px){
+.hero,.about-grid,.list-grid{grid-template-columns:1fr}
+.card-grid,.gallery-grid{grid-template-columns:1fr 1fr}
+.field-row{grid-template-columns:1fr}
+.nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">FIT<span>LIFE</span> TRAINING</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li><li><a href="#programs">Programs</a></li><li><a href="#plans">Plans</a></li>
+    <li><a href="#register">Register</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<div class="wrap hero">
+  <div>
+    <span class="eyebrow">Strength &middot; Cardio &middot; Flexibility</span>
+    <h1>GET FIT.<br>STAY STRONG.</h1>
+    <p>FitLife Training Center has helped everyday people build real strength for over 10 years, through personal training, group classes, and nutrition guidance.</p>
+    <a href="#register" class="btn">Join Now</a>
+    <a href="#programs" class="btn ghost">See Programs</a>
+  </div>
+  <div class="hero-figure">
+    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80" alt="Person about to lift a barbell">
+  </div>
+</div>
+
+<section id="about"><div class="wrap about-grid">
+  <div>
+    <span class="eyebrow">About Us</span>
+    <h2>10+ years building stronger people</h2>
+    <p>We offer personal training, group classes, and nutrition guidance to help you live a healthier life. Every program is designed around real progress, not guesswork.</p>
+  </div>
+  <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80" alt="Trainer coaching a client">
+</div></section>
+
+<section id="programs"><div class="wrap">
+  <span class="eyebrow">Our Training Programs</span>
+  <h2>Programs built around your goal</h2>
+  <div class="card-grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1534368959876-26bf04f2c947?w=500&q=80" alt="Barbell squat"><div class="card-body"><h3>Strength Training</h3><p>Build muscle and increase overall body strength.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=500&q=80" alt="Running outdoors"><div class="card-body"><h3>Cardio Fitness</h3><p>Improve your heart health and stamina.</p></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&q=80" alt="Yoga stretch"><div class="card-body"><h3>Flexibility</h3><p>Move better and recover faster.</p></div></div>
+  </div>
+  <div class="list-grid" style="margin-top:32px">
+    <div><h3>Program Categories</h3><ul><li>Strength Training</li><li>Cardio</li><li>Flexibility</li></ul></div>
+    <div><h3>Steps to Join</h3><ol><li>Sign up on our website</li><li>Attend a free trial class</li><li>Start your fitness journey!</li></ol></div>
+  </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <span class="eyebrow">Membership</span>
+  <h2>Plans for every commitment level</h2>
+  <table>
+    <tr><th>Plan</th><th>Duration</th><th>Price</th></tr>
+    <tr><td>Basic</td><td>1 Month</td><td>$20</td></tr>
+    <tr><td>Standard</td><td>3 Months</td><td>$50</td></tr>
+    <tr><td>Premium</td><td>12 Months</td><td>$180</td></tr></table>
+</div></section>
+
+<section id="register"><div class="wrap">
+  <span class="eyebrow">Sign Up</span>
+  <h2>Fitness Training Registration</h2>
+  <form action="/action_page.php" method="get">
+    <fieldset>
+      <legend>Personal Details</legend>
+      <div class="field-row"><div class="field"><label for="fname">First Name</label><input type="text" id="fname" name="fname"></div><div class="field"><label for="lname">Last Name</label><input type="text" id="lname" name="lname"></div></div>
+      <div class="field-row"><div class="field"><label for="email">Email</label><input type="email" id="email" name="email"></div><div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div></div>
+      <div class="field-row">
+        <div class="field"><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob"></div>
+        <div class="field"><label>Gender</label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="male"> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+            <label><input type="radio" name="gender" value="other"> Other</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Membership Details</legend>
+      <div class="field-row">
+        <div class="field"><label for="plan">Plan</label>
+          <select id="plan" name="plan"><option value="basic">Basic - $20</option><option value="standard">Standard - $50</option><option value="premium">Premium - $180</option></select>
+        </div>
+        <div class="field"><label for="program">Preferred Program</label>
+          <select id="program" name="program"><option value="strength">Strength Training</option><option value="cardio">Cardio Fitness</option><option value="flexibility">Flexibility</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Interests</label>
+        <div class="checkbox-row">
+          <label><input type="checkbox" name="interest" value="personal_training"> Personal Training</label>
+          <label><input type="checkbox" name="interest" value="group_classes"> Group Classes</label>
+          <label><input type="checkbox" name="interest" value="nutrition"> Nutrition Guidance</label>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Additional Information</legend>
+      <div class="field"><label for="notes">Notes for our trainers</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+    </fieldset>
+    <div class="form-actions">
+      <input type="submit" value="Register Now">
+      <input type="reset" value="Clear Form">
+    </div>
+  </form>
+</div></section>
+
+<section id="terms"><div class="wrap">
+  <span class="eyebrow">Glossary</span>
+  <h2>Fitness Terms You Should Know</h2>
+  <dl>
+    <dt>Cardio</dt><dd>Exercise that increases your heart rate, like running or cycling.</dd>
+    <dt>Reps</dt><dd>Short for "repetitions", the number of times you perform an exercise.</dd></dl>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <span class="eyebrow">Our Space</span>
+  <h2>Visit Our Gym Gallery</h2>
+  <div class="gallery-grid"><img src="https://images.unsplash.com/photo-1689877020200-403d8542d95d?w=400&q=80" alt="Gym floor"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Dumbbell rack"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Group class stretching"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <span class="eyebrow">Get In Touch</span>
+  <h2>Contact Us</h2>
+  <div class="contact-row">
+    <p>Email: <a href="mailto:info@fitlifetraining.com">info@fitlifetraining.com</a></p>
+    <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+  </div>
+</div></section>
+
+<footer>&copy; 2026 FitLife Training Center. All rights reserved.</footer>
+
+</body>
+</html>
